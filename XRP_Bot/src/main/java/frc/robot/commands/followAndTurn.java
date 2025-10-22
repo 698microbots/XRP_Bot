@@ -28,8 +28,10 @@ public class followAndTurn extends Command {
   public void execute() {
     while (rf.getDistance() < 8) {
       dt.arcadeDrive(1, 0);
+      System.out.println(rf.getDistance());
     }
     dt.arcadeDrive(0, 0.5);
+    System.out.println(rf.getDistance());
   }
 
   // Called once the command ends or is interrupted.

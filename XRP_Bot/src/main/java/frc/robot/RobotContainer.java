@@ -5,14 +5,12 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.GenericHID;
-import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.XboxController;
 import frc.robot.commands.ArcadeDrive;
 import frc.robot.commands.AutonomousDistance;
 import frc.robot.commands.AutonomousTime;
-import frc.robot.commands.DriveDistance;
-import frc.robot.commands.followWall;
-import frc.robot.subsystems.Servo;
+import frc.robot.commands.myDance;
+import frc.robot.subsystems.Arm;
 import frc.robot.subsystems.Drivetrain;
 import frc.robot.subsystems.RangeFinder;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -35,7 +33,7 @@ public class RobotContainer {
   protected final Drivetrain m_drivetrain = new Drivetrain();
   protected final RangeFinder rf = new RangeFinder();
   private final XRPOnBoardIO m_onboardIO = new XRPOnBoardIO();
-  private final Servo m_arm = new Servo();
+  private final Arm arm = new Arm();
 
   // Assumes a gamepad plugged into channel 0
   protected final XboxController m_controller = new XboxController(0);
@@ -69,13 +67,13 @@ public class RobotContainer {
 
     JoystickButton joystickAButton = new JoystickButton(m_controller, 1);
     joystickAButton
-        .onTrue(new InstantCommand(() -> m_arm.setAngle(45.0), m_arm))
-        .onFalse(new InstantCommand(() -> m_arm.setAngle(0.0), m_arm));
+        .onTrue(new InstantCommand(() -> arm.setAngle(45.0), arm))
+        .onFalse(new InstantCommand(() -> arm.setAngle(0.0), arm));
 
     JoystickButton joystickBButton = new JoystickButton(m_controller, 2);
     joystickBButton
-        .onTrue(new InstantCommand(() -> m_arm.setAngle(90.0), m_arm))
-        .onFalse(new InstantCommand(() -> m_arm.setAngle(0.0), m_arm));
+        .onTrue(new InstantCommand(() -> arm.setAngle(90.0), arm))
+        .onFalse(new InstantCommand(() -> arm.setAngle(0.0), arm));
 
     // Setup SmartDashboard options
     m_chooser.setDefaultOption("Auto Routine Distance", new AutonomousDistance(m_drivetrain));
@@ -89,10 +87,7 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    if (rf.getDistance() > 7) {
-      return new DriveDistance(1, 0.5, m_drivetrain);
-    }
-    return new DriveDistance(0, 0, m_drivetrain);
+    return new myDance(arm, m_drivetrain);
   }
 
   /**

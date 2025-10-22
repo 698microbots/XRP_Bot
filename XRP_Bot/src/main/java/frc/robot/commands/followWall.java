@@ -5,6 +5,7 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.Arm;
 import frc.robot.subsystems.Drivetrain;
 import frc.robot.subsystems.RangeFinder;
 
@@ -12,12 +13,14 @@ import frc.robot.subsystems.RangeFinder;
 public class followWall extends Command {
   RangeFinder rf;
   Drivetrain dt;
+  Arm servo;
   /** Creates a new followWall. */
-  public followWall(RangeFinder rf, Drivetrain dt) {
+  public followWall(RangeFinder rf, Drivetrain dt, Arm servo) {
     // Use addRequirements() here to declare subsystem dependencies.
     this.rf = rf;
+    this.servo = servo;
     this.dt = dt;
-    addRequirements(rf,dt);
+    addRequirements(rf,dt, servo);
   }
 
   // Called when the command is initially scheduled.
@@ -30,9 +33,10 @@ public class followWall extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    while (rf.getDistance() > 7) {
-      dt.arcadeDrive(-1, 0);
+    if (rf.getDistance() > 7) {
+      dt.arcadeDrive(0.67, 0);
     }
+    System.out.println(rf.getDistance());
   }
 
   // Called once the command ends or is interrupted.

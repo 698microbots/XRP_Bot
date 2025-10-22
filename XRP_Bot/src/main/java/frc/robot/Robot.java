@@ -17,7 +17,6 @@ public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
 
   private final RobotContainer m_robotContainer;
-  double rfDistance;
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -27,7 +26,6 @@ public class Robot extends TimedRobot {
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
-    rfDistance = m_robotContainer.rf.getDistance();
   }
 
   /**
@@ -43,9 +41,7 @@ public class Robot extends TimedRobot {
     // commands, running already-scheduled commands, removing finished or interrupted commands,
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
-    CommandScheduler.getInstance().run();
-    rfDistance = m_robotContainer.rf.getDistance();
-  }
+    CommandScheduler.getInstance().run();  }
 
   /** This function is called once each time the robot enters Disabled mode. */
   @Override
@@ -60,7 +56,7 @@ public class Robot extends TimedRobot {
     m_autonomousCommand = m_robotContainer.getAutonomousCommand();
 
     // schedule the autonomous command (example)
-    if (m_autonomousCommand != null && rfDistance > 7) {
+    if (m_autonomousCommand != null) {
       m_autonomousCommand.schedule();
     }
   }
@@ -68,7 +64,6 @@ public class Robot extends TimedRobot {
   /** This function is called periodically during autonomous. */
   @Override
   public void autonomousPeriodic() {
-    System.out.println(rfDistance);
   }
 
   @Override
